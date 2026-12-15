@@ -153,6 +153,7 @@ data would still be read.
 - [x] Synthetic data generator calibrated on the clinic's aggregate rates
 - [x] Dashboard and weekly pulse on synthetic data
 - [x] [Case study](docs/case-study.md)
+- [x] [Evaluation protocol for the patient-facing AI agent](docs/evaluation-protocol.md) (pre-registered before launch)
 
 ## About me
 Dentist (Chile, 2017). Co-founder and clinical director of a first clinic (2019–2022), then founder of the
