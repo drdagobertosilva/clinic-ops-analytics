@@ -13,24 +13,29 @@ This repository is the **public, runnable replica** of a system I designed and o
 
 ## Why it exists
 I founded the clinic in 2023 and run it as owner, clinical director, administrator and dentist. Over three
-years it went through six operating models, from "the owner does everything" to an AI agent configured,
-measured and owned by the clinic. The turning point was a vendor AI chatbot we could not inspect:
+years it went through six operating models, from "the owner does everything" toward an AI agent configured,
+measured and owned by the clinic (in soft launch; patient launch pending). The turning point was a vendor AI chatbot we could not inspect:
 **without owned data, written rules and measurement, you cannot evaluate or fix an AI system.**
 This platform is the "owned data and measurement" part.
 
 ## What it measured (real clinic)
-| Metric | Before | After |
-|---|---|---|
-| No-show rate | 21.8 % (Jan–Sep 2026) | **9.9 %** (Oct 2026) |
-| Completed visits / month | 209 (Jan–Sep 2026) | **245 (+17 %)** (Oct 2026) |
-| Physical chair utilisation | 32–40 % (Jan–Sep 2026) | **50 %** (Oct 2026) |
-| Monthly marketing spend, cash (ads + agency fee) | average Jan–Jul 2026 | **−30 %** (Sep 2026, agency fee cut) |
+<!-- results:start -->
+| Month | No-show rate | Completed visits | Chair utilisation | Marketing spend vs Jan–Jul 2026 avg. |
+|---|---|---|---|---|
+| Jan–Sep 2026 (baseline) | 21.8 % | 209 / month | 31–44 % | reference |
+| 2026-10 | 11.5 % | 270 | 50 % | -27 % |
+| 2026-11 | 18.6 % | 297 | 55 % | -28 % |
 
-*Caveats:* the "after" column is a single month against a nine-month baseline, with no control group and no
-significance test, so it may regress. The gains come from a redesigned human scheduling workflow and from
+*Monthly series, updated by an AI routine from the clinic's own database; each update is reviewed and approved by me before publication. Last update: 2026-11.*
+<!-- results:end -->
+
+*Caveats:* the "after" months are few against a nine-month baseline, with no control group and no
+significance test. October was the best month for no-shows; November went back close to the baseline, so the
+no-show improvement is **not yet established**. Visits and chair utilisation stayed higher in both months. The gains come from a redesigned human scheduling workflow and from
 cutting the agency fee, not from the AI agent (not yet live with patients). This platform did not cause them:
-it is what made the problems visible and what measures the change every day. Full context in the case study
-(coming).
+it is what made the problems visible and what measures the change every day. The table is refreshed monthly
+by an AI routine (Claude Code) that recomputes it from the clinic's database; I review and approve each
+update. Full context in the case study (coming).
 
 ## Architecture
 ```mermaid
@@ -76,8 +81,8 @@ Short version below; reasoning and trade-offs in [`docs/decisions.md`](docs/deci
 4. **One appointment-status vocabulary** across both EHRs (`attended`, `no_show`, `rescheduled`,
    `cancelled`, `booked`, `block`), instead of trusting each vendor's attendance field.
 5. **The database is derived; the sources are the truth.** One command rebuilds it from scratch.
-6. **Controls before reports.** Seven controls run after every load, from "bank statements reconcile to
-   the peso" to "no column is named like a direct identifier". Any failure blocks reporting.
+6. **Controls before reports.** Seven controls run after every load, from "each bank statement's opening balance plus transactions equals
+   its closing balance" to "no column is named like a direct identifier". Any failure blocks reporting.
 
 ## Repository layout
 | Path | What it does |
@@ -113,8 +118,8 @@ synthetic clinic reproduces the aggregate rates of the real case study.
 | Rate | Real clinic | Synthetic (seed 42) |
 |---|---|---|
 | No-show, Jan–Sep 2026 | 21.8 % | 19.9 % |
-| No-show, Oct 2026 (after the scheduling redesign) | 9.9 % | 10.6 % |
-| Completed visits per month, before → after | 209 → 245 | 219 → 245 |
+| No-show, Oct 2026 (after the scheduling redesign) | 11.5 % (first measured 9.9 %) | 10.6 % |
+| Completed visits per month, before → after | 209 → 270 (first measured 245) | 219 → 245 |
 | Agency-booked first visits that showed up | 37 % | 36.4 % |
 | Agency leads attending, booked <24 h → >7 days ahead | 66 % → 26 % | 62 % → 25 % |
 
