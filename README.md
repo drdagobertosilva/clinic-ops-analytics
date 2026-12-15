@@ -8,7 +8,7 @@ This repository is the **public, runnable replica** of a system I designed and o
 (2 chairs, team of 10, southern Chile). The real system runs on real data; this one runs on
 **synthetic data** with the same design, so anyone can rebuild it end to end in seconds.
 
-> **Status:** pipeline, synthetic clinic and dashboard are done and tested; the case study is next.
+> **Status:** pipeline, synthetic clinic, dashboard and case study are done; the results table is refreshed monthly.
 > See [the roadmap](#roadmap).
 
 ## Why it exists
@@ -35,7 +35,7 @@ no-show improvement is **not yet established**. Visits and chair utilisation sta
 cutting the agency fee, not from the AI agent (not yet live with patients). This platform did not cause them:
 it is what made the problems visible and what measures the change every day. The table is refreshed monthly
 by an AI routine (Claude Code) that recomputes it from the clinic's database; I review and approve each
-update. Full context in the case study (coming).
+update. Full context in the [case study](docs/case-study.md).
 
 ## Architecture
 ```mermaid
@@ -152,7 +152,7 @@ data would still be read.
 - [x] Sanitised pipeline: schema, views, pseudonymisation, loaders, validation, tests
 - [x] Synthetic data generator calibrated on the clinic's aggregate rates
 - [x] Dashboard and weekly pulse on synthetic data
-- [ ] Case study
+- [x] [Case study](docs/case-study.md)
 
 ## About me
 Dentist (Chile, 2017). Co-founder and clinical director of a first clinic (2019–2022), then founder of the
