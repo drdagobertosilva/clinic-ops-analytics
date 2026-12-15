@@ -51,7 +51,7 @@ logged in an `etl_load` table with rows, status and errors.
 
 ## 6. Controls before reports
 **Context.** A dashboard built on silently wrong data is worse than no dashboard.
-**Decision.** Every run ends with seven controls: bank statements reconcile to the peso, the database P&L
+**Decision.** Every run ends with seven controls: each bank statement's opening balance plus transactions equals its closing balance, the database P&L
 matches the accounting P&L, the migration month matches in both systems, the legacy total matches its
 known value, no month has two sources in series, every provider is recognised, and no column in the
 warehouse is named like a direct identifier (name, ID, email, address, phone). That last control checks
