@@ -1,15 +1,29 @@
 # Clinic Ops Analytics
 
-A pseudonymised data platform for a small outpatient dental clinic: EHR, bank, card payments, tax
-records, CRM and an AI patient-messaging agent in one star-schema database, with data-quality controls,
-BI-ready views and an automated weekly pulse.
+[![tests](https://github.com/drdagobertosilva/clinic-ops-analytics/actions/workflows/tests.yml/badge.svg)](https://github.com/drdagobertosilva/clinic-ops-analytics/actions/workflows/tests.yml)
+
+**Clinical operations, data governance and AI evaluation: a case study by the dentist who owns and runs the clinic.**
+
+- **Problem.** An agency's AI chatbot was answering our patients, and the clinic had no way to inspect its rules
+  or verify its results.
+- **What I built.** A pseudonymised data platform that joins two EHRs, bank, card payments, CRM and an AI
+  messaging agent, with eight controls that block every report when the data is wrong.
+- **My role.** Owner and clinical director: I set the questions, the rules and the design, and I act on the
+  answers. Code written with AI assistance (Claude Code).
+- **Evidence and limits.** [Real monthly results](#what-it-measured-real-clinic) from a 2-chair clinic: few
+  months, no control group, and the AI agent is not yet live with patients.
+
+## Start here
+| If you are interested in… | Read |
+|---|---|
+| **Clinical AI evaluation** | [Evaluation protocol for a patient-facing AI agent](docs/evaluation-protocol.md): metrics, thresholds and the keep / restrict / switch-off rule, fixed before launch |
+| **Written judgement on a medical AI** | [One-page assessment of a caries-detection AI](docs/juicio-overjet-caries-assist.md), from its FDA 510(k) summary (in Spanish, desk review) |
+| **Healthcare operations** | [Case study](docs/case-study.md): six operating models in three years, from outsourcing to governing AI |
+| **Data and analytics** | [Design decisions](docs/decisions.md), [SQL views](pipeline/views.sql), [controls](pipeline/validate.py) and [tests](tests/); then [run it](#run-it) |
 
 This repository is the **public, runnable replica** of a system I designed and operate in my own clinic
 (2 chairs, team of 10, southern Chile). The real system runs on real data; this one runs on
 **synthetic data** with the same design, so anyone can rebuild it end to end in seconds.
-
-> **Status:** pipeline, synthetic clinic, dashboard and case study are done; the results table is refreshed monthly.
-> See [the roadmap](#roadmap).
 
 ## Why it exists
 I founded the clinic in 2023 and run it as owner, clinical director, administrator and dentist. Over three
@@ -51,7 +65,7 @@ flowchart LR
     end
     subgraph Pipeline
         P[Loaders<br/>pseudonymise + upsert]
-        V[Validation<br/>7 controls]
+        V[Validation<br/>8 controls]
     end
     subgraph Warehouse[SQLite star schema]
         DIM[Dimensions<br/>date, provider, patient key,<br/>procedure, bank category]
@@ -81,8 +95,9 @@ Short version below; reasoning and trade-offs in [`docs/decisions.md`](docs/deci
 4. **One appointment-status vocabulary** across both EHRs (`attended`, `no_show`, `rescheduled`,
    `cancelled`, `booked`, `block`), instead of trusting each vendor's attendance field.
 5. **The database is derived; the sources are the truth.** One command rebuilds it from scratch.
-6. **Controls before reports.** Seven controls run after every load, from "each bank statement's opening balance plus transactions equals
-   its closing balance" to "no column is named like a direct identifier". Any failure blocks reporting.
+6. **Controls before reports.** Eight controls run after every load, from "each bank statement's opening balance plus transactions equals
+   its closing balance" to "every required source loaded". Any failure blocks the dashboard and the BI export, and
+   withdraws the previous ones.
 
 ## Repository layout
 | Path | What it does |
@@ -91,19 +106,19 @@ Short version below; reasoning and trade-offs in [`docs/decisions.md`](docs/deci
 | [`pipeline/views.sql`](pipeline/views.sql) | Semantic layer: P&L, schedule, attendance by lead time, card reconciliation, CRM funnel, weekly board |
 | [`pipeline/common.py`](pipeline/common.py) | Pseudonymisation, normalisers, provider resolution, upsert, load log |
 | `pipeline/load_*.py` | One loader per source: legacy EHR (CSV), new EHR (API JSON), bank, card, CRM, ads, AI agent |
-| [`pipeline/validate.py`](pipeline/validate.py) | The seven controls |
-| [`pipeline/build.py`](pipeline/build.py) | Rebuild everything and export for BI |
+| [`pipeline/validate.py`](pipeline/validate.py) | The eight controls, and which sources are required |
+| [`pipeline/build.py`](pipeline/build.py) | Rebuild everything and, if no control fails, export aggregates for BI (no patient-level rows) |
 | [`synthetic/generate.py`](synthetic/generate.py) | The synthetic clinic: writes every source in the exact format the loaders read |
 | [`dashboard/build.py`](dashboard/build.py) | Management dashboard and the weekly pulse (seven questions), from aggregates only |
 | [`run.py`](run.py) | One command: generate, rebuild from scratch, run the controls, build the dashboard |
-| [`tests/`](tests/) | 20 tests: a hand-built micro clinic pinning each design decision, plus the synthetic clinic's calibration and fault detection |
+| [`tests/`](tests/) | 29 tests: a hand-built micro clinic pinning each design decision, what a failed run leaves on disk, and the synthetic clinic's calibration and fault detection |
 
 ## Run it
 Python 3.10+ and the standard library only. A few seconds on a laptop.
 ```bash
 python run.py                         # synthetic clinic (seed 42) -> warehouse, controls, BI CSVs, dashboard
-python run.py --faults                # three injected data faults: the controls fail and no dashboard is built
-python -m unittest discover tests     # 20 tests
+python run.py --faults                # three injected data faults: the controls fail, no BI export, no dashboard
+python -m unittest discover tests     # 29 tests
 ```
 
 ## Synthetic data
@@ -128,7 +143,9 @@ a change to the model that breaks the shape fails the build.
 
 `--faults` corrupts the data the way real sources fail: a bank line missing from an export, a new hire
 missing from `providers.csv`, and a migrated payment edited after the cut-over. Four controls fail and the
-run exits with code 1. A control that has never been seen failing proves nothing.
+run exits with code 1. A control that has never been seen failing proves nothing. The
+[test workflow](.github/workflows/tests.yml) repeats this on every push: it fails if the faults get through or if
+any report survives them.
 
 ## Dashboard
 `output/dashboard/index.html` is a single self-contained page built from the warehouse views: one small
@@ -146,15 +163,6 @@ patient key reaches it), and **it is not built when any control fails**: an old 
 data would still be read.
 
 ![Dashboard on the synthetic clinic, week 2026-W44](docs/img/dashboard.png)
-
-## Roadmap
-- [x] Repository skeleton, design decisions
-- [x] Sanitised pipeline: schema, views, pseudonymisation, loaders, validation, tests
-- [x] Synthetic data generator calibrated on the clinic's aggregate rates
-- [x] Dashboard and weekly pulse on synthetic data
-- [x] [Case study](docs/case-study.md)
-- [x] [Evaluation protocol for the patient-facing AI agent](docs/evaluation-protocol.md) (pre-registered before launch)
-- [x] [Written AI assessment: dental caries-detection software](docs/juicio-overjet-caries-assist.md) (in Spanish, desk review)
 
 ## About me
 Dentist (Chile, 2017). Co-founder and clinical director of a first clinic (2019–2022), then founder of the

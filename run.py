@@ -3,7 +3,7 @@
     python run.py              # seed 42
     python run.py --seed 7     # another synthetic clinic with the same calibration
     python run.py --faults     # inject three data faults: the controls must catch them (exit code 1),
-                               # and the dashboard refuses to build
+                               # and neither the BI export nor the dashboard is written
 """
 import argparse, os, sys, time
 from dashboard import build as dashboard
@@ -31,7 +31,7 @@ def main(argv=None):
     code = build.main(["--no-export"] if a.no_export else [])
     print()
     dashboard.main([])                       # refuses to build when a control fails
-    print(f"\n{'All controls passed' if code == 0 else 'CONTROLS FAILED: reports blocked'} "
+    print(f"\n{'No control failed' if code == 0 else 'CONTROLS FAILED: reports blocked'} "
           f"({time.time() - t0:.1f} s). Warehouse: output/clinic.db")
     return code
 

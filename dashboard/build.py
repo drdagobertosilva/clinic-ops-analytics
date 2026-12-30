@@ -170,6 +170,9 @@ def questions(weeks, recon, fresh, errors, controls, week_end):
             alarms.append(f"{source} is stale (last record {last or 'never'})")
     if s["collections"] and p4("collections") and s["collections"] < .7 * p4("collections"):
         alarms.append("collections more than 30 % below the 4-week average")
+    skipped = [name for name, ok, _ in controls if ok is None]
+    passed = (f"{len(controls) - len(skipped)} of {len(controls)} controls pass (skipped: {', '.join(skipped)})"
+              if skipped else f"all {len(controls)} controls pass")
     gap = None
     if recon and recon[-1][1]:
         m, pos, bank, diff = recon[-1]
@@ -202,7 +205,7 @@ def questions(weeks, recon, fresh, errors, controls, week_end):
          "neutral"),
         ("Does the card money reach the bank?", card, status(gap, TARGETS["card_gap"], lower_is_better=True)),
         ("Is anything broken or stale?",
-         "; ".join(alarms) + "." if alarms else "No alarms: every load ran, all seven controls pass, sources are current.",
+         "; ".join(alarms) + "." if alarms else f"No alarms: no load failed, {passed}, sources are current.",
          "critical" if alarms else "good"),
     ]
 

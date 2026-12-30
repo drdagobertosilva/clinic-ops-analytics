@@ -13,7 +13,9 @@ machine. Names, emails, addresses and message text are never written to the data
 **Consequences.** Cross-system joins still work (same ID → same key). The database holds no direct
 identifier, but it is pseudonymised, not anonymous: birth year, sex, municipality and insurance plan are
 kept for analysis, and in a small town that combination can single a person out. It is still personal data
-under Law 21.719, so the database itself is handled as confidential. If the salt is lost, every key changes: the database can be rebuilt, but saved
+under Law 21.719, so the database itself is handled as confidential, and patient-level rows do not leave it: the
+BI export is an explicit list of aggregates and patient-free dimensions, and a new view is not exported until
+someone adds it. Aggregated is not the same as anonymous either: small groups can still point to a person. If the salt is lost, every key changes: the database can be rebuilt, but saved
 reports that filter by key break. The ID check digit is dropped before hashing, so mistyped check digits
 still map to the same patient.
 
@@ -51,12 +53,22 @@ logged in an `etl_load` table with rows, status and errors.
 
 ## 6. Controls before reports
 **Context.** A dashboard built on silently wrong data is worse than no dashboard.
-**Decision.** Every run ends with seven controls: each bank statement's opening balance plus transactions equals its closing balance, the database P&L
+**Decision.** Every run ends with eight controls: each bank statement's opening balance plus transactions equals its closing balance, the database P&L
 matches the accounting P&L, the migration month matches in both systems, the legacy total matches its
-known value, no month has two sources in series, every provider is recognised, and no column in the
-warehouse is named like a direct identifier (name, ID, email, address, phone). That last control checks
-names, not content: it stops the obvious mistake (a loader passing a raw column through), not
-re-identification from quasi-identifiers, which decision 1 handles. Any `FAIL` blocks reporting; a control
-whose reference file is missing reports `SKIP`, never a silent pass.
+known value, no month has two sources in series, every provider is recognised, no column in the
+warehouse is named like a direct identifier (name, ID, email, address, phone), and every required source
+loaded. The identifier control checks names, not content: it stops the obvious mistake (a loader passing a raw column through), not
+re-identification from quasi-identifiers, which decision 1 handles. Any `FAIL` blocks reporting: no dashboard, no BI export,
+and the previous ones are withdrawn so nobody reads them as current. Weekly pulses are kept: each one is the
+record of a week whose controls did not fail.
+
+Two partial results are allowed, and both are named in the output. A control whose reference file is missing
+reports `SKIP`, never a silent pass. And an optional source (card, CRM, ads, AI agent) that fails to load does
+not block, because it feeds only part of the page; the pulse reports it under "Is anything broken or stale?". The reference
+tables, both EHRs and the bank are required.
 **Consequences.** Reports are trusted by default, and new problems (an unknown provider, a missing bank
 statement) surface the day they happen instead of at month end.
+**Correction (Dec 2026).** Until this date the rule held for the dashboard but not for the BI export, which was
+written even when a control failed, and an EHR that failed to load blocked nothing. An AI-assisted code review
+pointed at the first; running the failure cases exposed the second. Both are fixed and
+tested in this public replica; the same change in the production system is still pending.

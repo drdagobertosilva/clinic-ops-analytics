@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit tests
+        run: python -m unittest discover tests
+
+      - name: Full run on the synthetic clinic
+        run: |
+          python run.py
+          test -s output/dashboard/index.html
+          test -s output/bi/v_weekly.csv
+
+      # Runs over the good output of the previous step, so it also proves that old reports are withdrawn
+      - name: Injected faults must block every report
+        run: |
+          if python run.py --faults > faults.log; then cat faults.log; echo "::error::the faults were not caught"; exit 1; fi
+          cat faults.log
+          grep -q "CONTROLS FAILED: reports blocked" faults.log
+          test ! -e output/dashboard/index.html
+          test -z "$(find output/bi -name '*.csv')"

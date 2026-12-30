@@ -1,12 +1,16 @@
 """Quality controls after every load. They compare the warehouse against figures verified independently;
 if any control FAILS the load is wrong and must not feed reports until it is fixed. A control whose
-reference file is missing is reported as SKIP, not as a pass."""
+reference file is missing is reported as SKIP, not as a pass: it does not block, but it is always named."""
 import json, os, re
 from .common import MIGRATION_CUTOVER, data_path, read_csv
 
 # column names that would mean identifiable data reached the warehouse (decision #1)
 _PII_COLUMN = re.compile(r"(^|_)(name|rut|national_id|email|address|mobile|phone)$")
 _NOT_PERSONAL = {("dim_date", "day_name"), ("dim_procedure", "name")}
+
+# Reports are wrong, not just incomplete, without these. The others (card, crm, marketing, ai_agent) feed only
+# part of the page: if they fail to load the run goes on and question 7 of the pulse says so.
+REQUIRED_SOURCES = ("reference", "legacy_ehr", "new_ehr", "bank")
 
 
 def run(con):
@@ -69,6 +73,13 @@ def run(con):
             for c in q(f"PRAGMA table_info({t})")
             if _PII_COLUMN.search(c[1]) and (t, c[1]) not in _NOT_PERSONAL]
     check("No direct-identifier columns", not cols, f"found: {cols}" if cols else "ok")
+
+    # 8. every required source loaded in its latest run. A source that crashed leaves no wrong row for the other
+    #    controls to catch, so without this one an empty EHR would pass
+    last = dict(q("SELECT source, status FROM etl_load WHERE id IN (SELECT MAX(id) FROM etl_load GROUP BY source)"))
+    missing = [f"{s} ({last.get(s, 'never ran')})" for s in REQUIRED_SOURCES if last.get(s) != "ok"]
+    check("Required sources loaded", not missing,
+          f"not loaded: {missing}" if missing else f"{len(REQUIRED_SOURCES)} of {len(REQUIRED_SOURCES)}")
 
     print("\nCONTROLS")
     for name, ok, detail in results:
