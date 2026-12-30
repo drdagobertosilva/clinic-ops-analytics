@@ -14,7 +14,7 @@ WhatsApp AI agent, CRM data, AI-assisted development (Claude Code)
 | 3. In-house aesthetic ads | Me: ran the ads and answered every message | No |
 | 4. First agency | Agency: ads · me: CRM and messages | No |
 | 5. Agency with AI (2025–26) | Agency: ads, CRM and AI chatbot | Yes — first time, but a vendor black box |
-| 6. **Clinic-governed AI** (in progress) | Ads in-house with AI support · AI agent configured to book into the EHR, in soft launch · admin staff step in when the AI escalates | Yes — being configured, measured and owned by the clinic; not yet live with patients |
+| 6. **Clinic-governed AI** (in progress) | Ads in-house with AI support · AI agent configured to book into the EHR, in soft launch · admin staff step in when the AI escalates | Yes — being configured, measured and owned by the clinic; answering patients on the aesthetics line only |
 
 Stage 5 doubled booked appointments, but only 37 % of agency-booked first visits showed up (vs 66 %
 clinic-booked), marketing reached 18.6 % of revenue, and the chatbot's logic lived outside the CRM the
@@ -40,7 +40,7 @@ AI system.** Stage 6 is built on that lesson.
 4. **Scheduling redesign** — cold-lead attendance fell from 66 % (booked <24 h) to 26 % (>7 days); the new
    admin workflow holds 80–87 % across all lead times.
 5. **AI patient-messaging agent** — spec, knowledge base, escalation rules, clinical red flags, and a pre-AI
-   baseline captured for before/after measurement. Soft launch (internal testing); patient launch pending.
+   baseline captured for the dental line. Soft launch with patients on the aesthetics line; dental line still in closed testing.
 6. **Service catalogue** — 778 items to ~190, exposing pricing errors worth ~1.5 % of annual revenue.
 7. **Compliance by design** — 40 informed-consent templates from one regulatory spec (pending legal review);
    data-flow mapping for Chile's data-protection law (Law 21.719).

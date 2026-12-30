@@ -11,7 +11,7 @@
 - **My role.** Owner and clinical director: I set the questions, the rules and the design, and I act on the
   answers. Code written with AI assistance (Claude Code).
 - **Evidence and limits.** [Real monthly results](#what-it-measured-real-clinic) from a 2-chair clinic: few
-  months, no control group, and the AI agent is not yet live with patients.
+  months, no control group, and the AI agent has only just begun answering patients, on one line.
 
 ## Start here
 | If you are interested in… | Read |
@@ -28,7 +28,7 @@ This repository is the **public, runnable replica** of a system I designed and o
 ## Why it exists
 I founded the clinic in 2023 and run it as owner, clinical director, administrator and dentist. Over three
 years it went through six operating models, from "the owner does everything" toward an AI agent configured,
-measured and owned by the clinic (in soft launch; patient launch pending). The turning point was a vendor AI chatbot we could not inspect:
+measured and owned by the clinic (in soft launch on the aesthetics line; dental line pending). The turning point was a vendor AI chatbot we could not inspect:
 **without owned data, written rules and measurement, you cannot evaluate or fix an AI system.**
 This platform is the "owned data and measurement" part.
 
@@ -46,7 +46,7 @@ This platform is the "owned data and measurement" part.
 *Caveats:* the "after" months are few against a nine-month baseline, with no control group and no
 significance test. October was the best month for no-shows; November went back close to the baseline, so the
 no-show improvement is **not yet established**. Visits and chair utilisation stayed higher in both months. The gains come from a redesigned human scheduling workflow and from
-cutting the agency fee, not from the AI agent (not yet live with patients). This platform did not cause them:
+cutting the agency fee, not from the AI agent, which had handled very few patients by then. This platform did not cause them:
 it is what made the problems visible and what measures the change every day. The table is refreshed monthly
 by an AI routine (Claude Code) that recomputes it from the clinic's database; I review and approve each
 update. Full context in the [case study](docs/case-study.md).

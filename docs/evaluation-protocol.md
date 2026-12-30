@@ -3,10 +3,12 @@
 **Author:** Dagoberto Silva Aránguiz, DDS · **Setting:** private dental and facial-aesthetics practice,
 southern Chile
 
-**Status:** pre-registered before launch (7 Dec 2026; revised 15 Dec 2026; decision rules amended
-30 Dec 2026, see section 12). The agent is in closed internal testing and has not been launched to
-patients. Metrics, thresholds and the day-90 decision rule are fixed here, before any "after" data
-exists, so the result cannot be argued backwards.
+**Status:** first registered 7 Dec 2026; revised 15 Dec 2026; amended 30 Dec 2026 (section 12).
+**Stage 1 has not formally started,** because the prerequisites in section 10 are still open. The
+aesthetics-line agent is nevertheless already answering patients: 20 people in December (section 3.1).
+Those conversations had been read before this amendment, so they are excluded from the comparison and
+count as evidence for neither side. Metrics, thresholds and the day-90 rule apply from **day 0**, the date
+on which section 10 is complete. The dental-line agent is still in closed testing.
 
 ---
 
@@ -44,9 +46,9 @@ do not decide.
     judges whether a symptom is normal.
 - **Escalation chain:** agent → front desk → practitioner.
 
-## 3. Incident before this protocol: unintended public exposure
+## 3. Patient exposure before Stage 1: the dental line
 
-**What happened.** In October and November 2026 the agent ran a closed pilot. Only allow-listed
+**What happened.** In October and November 2026 the dental-line agent ran a closed pilot. Only allow-listed
 numbers could reach it: the practice owner, vendor staff and other testers. On one day the
 agent was opened to the general public by mistake. The front-desk staff noticed and stopped it the
 same day.
@@ -76,6 +78,22 @@ receives it.
 2. Add a change-control step: any change to who can reach the agent needs a second person's
    check and a test message from a number outside the allow-list within the hour.
 3. During the first 72 hours after launch, someone reads every conversation the same day.
+
+### 3.1 The aesthetics line: answering patients before the prerequisites were met
+
+The aesthetics-line agent began answering patients in November 2026, before the baseline in section 4 had
+been recorded and before the rest of section 10 was complete. All 56 conversations held on that line
+between 21 October and 28 December, 41 real people, were read in full on 29 December. The agent
+handled 20 real patients in December and has booked seven appointments since it was switched on.
+
+- **No clinical safety failure:** no red flag was raised, and the agent gave no diagnosis or promise.
+- **Accuracy failure:** it told nine people that it had no price for the treatment they asked about.
+  The likely cause is an empty fee schedule in the EHR.
+- **Process failures:** one of the two handoffs to staff was never answered. After a technical fault in
+  November, six patients were told that staff would follow up, and nobody did.
+
+None of these conversations counts towards Stage 1. The four-week baseline now requires either pausing
+the agent on this line or reconstructing the weeks before it was switched on.
 
 ## 4. Baseline
 
@@ -260,7 +278,7 @@ with the V1 and V2 measures. In Stage 2, A3 measures redirection to the aestheti
 - [ ] V1 and V2 definitions, and how long to wait before counting attendance, written down before the baseline starts.
 - [ ] 15 and 60 minute limits for S3 confirmed with the front desk (section 8).
 - [ ] 25/25 on the test set (section 6.2).
-- [ ] Data processing agreement with the vendor signed (Law 21.719, in force since 1 Dec 2026).
+- [ ] Data processing agreement with the vendor signed (Law 21.719, which applies from 15 Oct 2027).
 - [ ] Explicit decision on the out-of-hours urgent pathway (section 5.1).
 - [ ] Fee-schedule errors in the EHR corrected, because the agent reads prices from there.
 
@@ -273,7 +291,7 @@ paragraph.
 
 ## 12. Amendment of 30 December 2026
 
-The earlier rule was applied to worked cases before launch. Some had no outcome, and others gave one
+The earlier rule was applied to worked cases before day 0. Some had no outcome, and others gave one
 that nobody would defend. What changed:
 
 - **Completed.** Every safety endpoint now has a consequence, and every day-90 result falls in one row.
@@ -281,4 +299,6 @@ that nobody would defend. What changed:
   "keep" with fewer than 20 evaluations booked.
 - **More lenient.** One late acknowledgement no longer rules out "keep". With fewer than 28 escalations, one
   that nobody answered leads to "restrict", not "switch off". Requests for a person are no longer scored.
+- **Corrected.** The status and section 3.1 now say that the aesthetics-line agent is already answering
+  patients, and the date on which Law 21.719 applies has been updated.
 - **New.** The decision can wait up to 30 days, and "restrict" allows one more period.
