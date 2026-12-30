@@ -19,13 +19,13 @@ Software de **apoyo concurrente** para detectar y delimitar caries en radiograf�
 | Sensibilidad del dentista, bitewing | 64,6 % → 78,5 % con la IA |
 | Sensibilidad del dentista, periapical | 65,6 % → 79,0 % con la IA |
 | Especificidad del dentista | baja ≈0,4 puntos (99,0 → 98,6 % y 98,0 → 97,6 %) |
-| Estudio | 28 dentistas, 330 imágenes por grupo, lavado de 4 semanas |
-| Punto débil: caries secundaria en bitewing | 51,2 → 55,8 %, con intervalos que se superponen: sin mejora demostrable |
+| Estudio | 28 dentistas en dos grupos de 14, uno por tipo de radiografía; 330 imágenes por grupo; lavado de 4 semanas |
+| Punto débil: caries secundaria en bitewing | 51,2 → 55,8 %, con intervalos amplios que se superponen y sin prueba estadística propia: sin mejora demostrable |
 
 ## Lo que la evidencia no permite concluir
 
 1. **Prevalencia:** en el estudio de lectores, 94 de 330 imágenes tenían caries (28,5 %, cálculo mío). El documento no justifica que sea la proporción de una consulta, así que las cifras no se trasladan directo.
-2. **"Verdad" de referencia:** consenso de dentistas leyendo radiografías, no confirmación clínica ni histológica.
+2. **"Verdad" de referencia:** consenso de tres dentistas leyendo radiografías, con un radiólogo oral para los desacuerdos; no hubo confirmación clínica ni histológica.
 3. **Sesgo:** el resumen no informa datos de entrenamiento ni raza o etnia, y no publica los resultados por edad, sexo o sensor que dice haber analizado.
 4. **Contexto chileno:** sin evidencia local; registro ante el ISP y manejo de datos (Ley 21.719) **no verificados**.
 
