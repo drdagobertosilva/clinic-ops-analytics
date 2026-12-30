@@ -9,15 +9,20 @@ Chile's data-protection law (Law 21.719). The clinic also needed to join records
 CRM that share no common ID.
 **Decision.** Each loader replaces the national ID with `HMAC-SHA256(salt, normalised_id)` truncated to
 16 hex characters, and the mobile number with the same scheme. The salt lives only on the clinic's
-machine. Names, emails, addresses and message text are never written to the database.
+machine. Patient names, emails, addresses and message text are never written to the database, and patient
+payments in the bank table are stored without the payer's ID or memo: those stay in the bank statement.
 **Consequences.** Cross-system joins still work (same ID → same key). The database holds no direct
-identifier, but it is pseudonymised, not anonymous: birth year, sex, municipality and insurance plan are
+identifier of a patient, but it is pseudonymised, not anonymous: birth year, sex, municipality and insurance plan are
 kept for analysis, and in a small town that combination can single a person out. It is still personal data
-under Law 21.719, so the database itself is handled as confidential, and patient-level rows do not leave it: the
-BI export is an explicit list of aggregates and patient-free dimensions, and a new view is not exported until
-someone adds it. Aggregated is not the same as anonymous either: small groups can still point to a person. If the salt is lost, every key changes: the database can be rebuilt, but saved
+under Law 21.719, so the database itself is handled as confidential. In this replica patient-level rows do not
+leave it: the BI export is an explicit list of aggregates and patient-free dimensions, and a new view is not
+exported until someone adds it. Aggregated is not the same as anonymous either: small groups can still point to
+a person. If the salt is lost, every key changes: the database can be rebuilt, but saved
 reports that filter by key break. The ID check digit is dropped before hashing, so mistyped check digits
 still map to the same patient.
+**Where production differs.** It also stores staff names and IDs, and the IDs of suppliers and other non-patient
+counterparties, which accounting needs and this replica leaves out. Its BI export still includes patient-level rows, by key and without
+names, in a folder on the same machine.
 
 ## 2. Never delete; upsert on natural keys
 **Context.** Sources come and go: the marketing agency's CRM was going to be switched off, and the legacy
@@ -71,4 +76,7 @@ statement) surface the day they happen instead of at month end.
 **Correction (Dec 2026).** Until this date the rule held for the dashboard but not for the BI export, which was
 written even when a control failed, and an EHR that failed to load blocked nothing. An AI-assisted code review
 pointed at the first; running the failure cases exposed the second. Both are fixed and
-tested in this public replica; the same change in the production system is still pending.
+tested in this public replica. The production system got the same rule on 29 Dec 2026, with its own tests on
+fictitious data. The gap was wider there: the dashboard and the weekly email were also built when a control
+failed. When a run is blocked, production keeps the last good export, with a dated notice beside it, instead of
+withdrawing it.

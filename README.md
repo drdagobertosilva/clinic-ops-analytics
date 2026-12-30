@@ -85,8 +85,8 @@ monthly close.
 ## Design decisions
 Short version below; reasoning and trade-offs in [`docs/decisions.md`](docs/decisions.md).
 1. **No direct identifiers, by construction.** Patients are a salted HMAC of their national ID; phones are
-   hashed the same way to join CRM and EHR. No names, IDs, emails, addresses or message text. Birth year,
-   sex, municipality and insurance plan are kept for analysis: those are quasi-identifiers, so the warehouse
+   hashed the same way to join CRM and EHR. No patient names, IDs, emails, addresses or message text.
+   Birth year, sex, municipality and insurance plan are kept for analysis: those are quasi-identifiers, so the warehouse
    is pseudonymised, not anonymous, and stays personal data under Chile's Law 21.719.
 2. **Never delete a row.** Every load is an upsert on a natural key; when a source disappears, the last
    snapshot survives.

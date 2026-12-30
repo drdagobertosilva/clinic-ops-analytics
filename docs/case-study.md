@@ -31,8 +31,8 @@ AI system.** Stage 6 is built on that lesson.
 
 ## What I built in stage 6
 1. **Pseudonymised data foundation** — 38 months of legacy EHR data rescued before migration; EHR, bank, card
-   payments, tax records, CRM and the AI agent in one database keyed by a salted hash (no names, IDs or free
-   text). Reconciled to the bank within 0.1 %; feeds a weekly pulse, monthly close and BI dashboard.
+   payments, tax records, CRM and the AI agent in one database where a patient is only a salted hash (no patient
+   names, IDs, contact details or message text). Reconciled to the bank within 0.1 %; feeds a weekly pulse, monthly close and BI dashboard.
 2. **EHR migration and API integration** — read-only OAuth2 client; mapped all 34 endpoints and documented
    what the vendor API cannot do, which reshaped the roadmap.
 3. **Vendor chatbot audit on 22,626 patient messages** (anonymised first) — it advertised 26 opening hours a
