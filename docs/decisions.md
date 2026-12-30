@@ -71,4 +71,7 @@ statement) surface the day they happen instead of at month end.
 **Correction (Dec 2026).** Until this date the rule held for the dashboard but not for the BI export, which was
 written even when a control failed, and an EHR that failed to load blocked nothing. An AI-assisted code review
 pointed at the first; running the failure cases exposed the second. Both are fixed and
-tested in this public replica; the same change in the production system is still pending.
+tested in this public replica. The production system got the same rule on 29 Dec 2026, with its own tests on
+fictitious data. The gap was wider there: the dashboard and the weekly email were also built when a control
+failed. When a run is blocked, production keeps the last good export, with a dated notice beside it, instead of
+withdrawing it.
