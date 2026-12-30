@@ -16,7 +16,7 @@
 ## Start here
 | If you are interested in… | Read |
 |---|---|
-| **Clinical AI evaluation** | [Evaluation protocol for a patient-facing AI agent](docs/evaluation-protocol.md): metrics, thresholds and the keep / restrict / switch-off rule, fixed before launch |
+| **Clinical AI evaluation** | [Evaluation protocol for a patient-facing AI agent](docs/evaluation-protocol.md) — pre-launch metrics, stopping rules and a proposed day-90 decision table |
 | **Written judgement on a medical AI** | [Overjet Caries Assist](docs/overjet-caries-assist-en.md) · [Original en español](docs/juicio-overjet-caries-assist.md) — a one-page desk review of the FDA 510(k) summary |
 | **Healthcare operations** | [Case study](docs/case-study.md): six operating models in three years, from outsourcing to governing AI |
 | **Data and analytics** | [Design decisions](docs/decisions.md), [SQL views](pipeline/views.sql), [controls](pipeline/validate.py) and [tests](tests/); then [run it](#run-it) |
